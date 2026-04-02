@@ -1,10 +1,10 @@
-# Hardcoded Strings Lint
+# no_hardcoded_strings
 
-A custom Flutter lint rule that identifies and prevents hardcoded strings in widget constructors, promoting better internationalization practices and code maintainability.
+A Flutter analyzer plugin that identifies and prevents hardcoded strings in widget constructors, promoting better internationalization practices and code maintainability.
 
 ## Overview
 
-The `hardcoded_strings_lint` package provides a sophisticated lint rule that automatically detects hardcoded string literals in Flutter widgets and suggests fixes to improve code quality. This tool is essential for Flutter applications that need to support multiple languages or maintain clean, professional codebases.
+The `no_hardcoded_strings` package provides a sophisticated lint rule that automatically detects hardcoded string literals in Flutter widgets and suggests fixes to improve code quality. This tool is essential for Flutter applications that need to support multiple languages or maintain clean, professional codebases.
 
 ## Features
 
@@ -36,7 +36,7 @@ Add the following to your project's `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  hardcoded_strings_lint: ^1.0.4
+  no_hardcoded_strings: ^1.0.0
 ```
 
 ### 2. Configure Analysis Options
@@ -45,7 +45,7 @@ Add to your `analysis_options.yaml` (at the **top level**, not under `analyzer:`
 
 ```yaml
 plugins:
-  hardcoded_strings_lint: ^1.0.4
+  no_hardcoded_strings: ^1.0.0
 ```
 
 > **Note:** Requires Dart SDK 3.10+ (Flutter 3.38+). After changing the `plugins` section, restart your IDE's analysis server to pick up the change.
@@ -120,14 +120,14 @@ class WelcomeScreen extends StatelessWidget {
 ### Method 1: Ignore Comments
 
 ```dart
-// ignore: hardcoded_strings_lint/avoid_hardcoded_strings_in_widgets
+// ignore: no_hardcoded_strings/avoid_hardcoded_strings_in_widgets
 Text('This is acceptable hardcoded text')
 ```
 
 ### Method 2: File-level Ignore
 
 ```dart
-// ignore_for_file: hardcoded_strings_lint/avoid_hardcoded_strings_in_widgets
+// ignore_for_file: no_hardcoded_strings/avoid_hardcoded_strings_in_widgets
 
 class DebugScreen extends StatelessWidget {
   // All hardcoded strings in this file will be ignored
@@ -171,7 +171,7 @@ Automatically adds an ignore comment above the flagged line:
 Text('Hello World')
 
 // After applying "Add ignore comment":
-// ignore: hardcoded_strings_lint/avoid_hardcoded_strings_in_widgets
+// ignore: no_hardcoded_strings/avoid_hardcoded_strings_in_widgets
 Text('Hello World')
 ```
 
@@ -244,7 +244,7 @@ class AppStrings {
 ### 3. Use Ignore Comments Sparingly
 ```dart
 // Good use case - debug/development only
-// ignore: hardcoded_strings_lint/avoid_hardcoded_strings_in_widgets
+// ignore: no_hardcoded_strings/avoid_hardcoded_strings_in_widgets
 Text('DEBUG: Current state: $state')
 
 // Consider localization instead for user-facing text

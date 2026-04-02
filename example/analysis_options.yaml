@@ -10,7 +10,7 @@
 include: package:flutter_lints/flutter.yaml
 
 plugins:
-  hardcoded_strings_lint:
+  no_hardcoded_strings:
     path: ../
 
 linter:
