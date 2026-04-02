@@ -6,7 +6,11 @@ All notable changes to the no_hardcoded_strings package will be documented in th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0] - 2026-01-01
+## [1.0.1] - 2026-04-02
+### Fixed
+- README install instructions: no `pubspec.yaml` entry needed — only `analysis_options.yaml` is required
+
+## [1.0.0] - 2026-04-02
 
 ### Added
 - Initial release of `no_hardcoded_strings` package (migrated and republished from `hardcoded_strings_lint`)

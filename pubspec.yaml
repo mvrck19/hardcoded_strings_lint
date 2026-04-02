@@ -1,6 +1,6 @@
 name: no_hardcoded_strings
 description: A Flutter analyzer plugin that identifies and prevents hardcoded strings in widget constructors, promoting better internationalization practices and code maintainability.
-version: 1.0.0
+version: 1.0.1
 homepage: https://github.com/mvrck19/hardcoded_strings_lint
 repository: https://github.com/mvrck19/hardcoded_strings_lint
 issue_tracker: https://github.com/mvrck19/hardcoded_strings_lint/issues

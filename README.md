@@ -30,31 +30,16 @@ The `no_hardcoded_strings` package provides a sophisticated lint rule that autom
 
 ## Installation
 
-### 1. Add the Plugin
-
-Add the following to your project's `pubspec.yaml`:
-
-```yaml
-dependencies:
-  no_hardcoded_strings: ^1.0.0
-```
-
-### 2. Configure Analysis Options
-
-Add to your `analysis_options.yaml` (at the **top level**, not under `analyzer:`):
+Add to your `analysis_options.yaml` at the **top level** (not under `analyzer:`):
 
 ```yaml
 plugins:
   no_hardcoded_strings: ^1.0.0
 ```
 
-> **Note:** Requires Dart SDK 3.10+ (Flutter 3.38+). After changing the `plugins` section, restart your IDE's analysis server to pick up the change.
+That's it — no changes to `pubspec.yaml` needed. The Dart analysis server resolves and downloads the plugin automatically.
 
-### 3. Install Dependencies
-
-```bash
-flutter pub get
-```
+> **Note:** Requires Dart SDK 3.10+ (Flutter 3.38+). Restart your IDE's analysis server after adding the plugin.
 
 ## Usage
 
