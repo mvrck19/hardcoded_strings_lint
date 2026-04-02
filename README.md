@@ -30,42 +30,30 @@ The `hardcoded_strings_lint` package provides a sophisticated lint rule that aut
 
 ## Installation
 
-### 1. Add Dependencies
+### 1. Add the Plugin
 
 Add the following to your project's `pubspec.yaml`:
 
 ```yaml
-dev_dependencies:
-  custom_lint: ^0.8.1
-  analyzer: ^8.1.1
-  hardcoded_strings_lint: ^1.0.3
+dependencies:
+  hardcoded_strings_lint: ^1.0.4
 ```
 
 ### 2. Configure Analysis Options
 
-Add to your `analysis_options.yaml`:
+Add to your `analysis_options.yaml` (at the **top level**, not under `analyzer:`):
 
 ```yaml
-analyzer:
-  plugins:
-    - custom_lint
-
-# Optional: Configure additional linter rules
-linter:
-  rules:
-    # Your existing rules
+plugins:
+  hardcoded_strings_lint: ^1.0.4
 ```
+
+> **Note:** Requires Dart SDK 3.10+ (Flutter 3.38+). After changing the `plugins` section, restart your IDE's analysis server to pick up the change.
 
 ### 3. Install Dependencies
 
 ```bash
 flutter pub get
-```
-
-### 4. Run Custom Lint
-
-```bash
-dart run custom_lint
 ```
 
 ## Usage
@@ -132,21 +120,14 @@ class WelcomeScreen extends StatelessWidget {
 ### Method 1: Ignore Comments
 
 ```dart
-// ignore: avoid_hardcoded_strings_in_widgets
+// ignore: hardcoded_strings_lint/avoid_hardcoded_strings_in_widgets
 Text('This is acceptable hardcoded text')
-
-// Or using alternative patterns:
-// ignore: hardcoded.string
-Text('Debug text only')
-
-// hardcoded.ok
-Text('Temporary placeholder')
 ```
 
 ### Method 2: File-level Ignore
 
 ```dart
-// ignore_for_file: avoid_hardcoded_strings_in_widgets
+// ignore_for_file: hardcoded_strings_lint/avoid_hardcoded_strings_in_widgets
 
 class DebugScreen extends StatelessWidget {
   // All hardcoded strings in this file will be ignored
@@ -190,7 +171,7 @@ Automatically adds an ignore comment above the flagged line:
 Text('Hello World')
 
 // After applying "Add ignore comment":
-// ignore: avoid_hardcoded_strings_in_widgets
+// ignore: hardcoded_strings_lint/avoid_hardcoded_strings_in_widgets
 Text('Hello World')
 ```
 
@@ -263,7 +244,7 @@ class AppStrings {
 ### 3. Use Ignore Comments Sparingly
 ```dart
 // Good use case - debug/development only
-// ignore: avoid_hardcoded_strings_in_widgets
+// ignore: hardcoded_strings_lint/avoid_hardcoded_strings_in_widgets
 Text('DEBUG: Current state: $state')
 
 // Consider localization instead for user-facing text
@@ -275,10 +256,10 @@ Text(context.l10n.welcomeMessage) // Better approach
 ### Common Issues
 
 #### 1. Rule Not Running
-- Ensure `custom_lint` is added to `dev_dependencies`
-- Verify `analyzer.plugins` includes `custom_lint` in `analysis_options.yaml`
-- Run `flutter pub get` after configuration changes
-- Run `dart run custom_lint`
+- Verify `plugins:` section is at the **top level** of `analysis_options.yaml` (not under `analyzer:`)
+- Restart the IDE's Dart Analysis Server after changing the `plugins` section
+- Ensure Dart SDK 3.10+ (Flutter 3.38+) is being used
+- Run `flutter pub get` after adding the package
 
 #### 2. False Positives
 - Use ignore comments for legitimate hardcoded strings

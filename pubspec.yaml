@@ -6,14 +6,12 @@ repository: https://github.com/ShahSomething/hardcoded_strings_lint
 issue_tracker: https://github.com/ShahSomething/hardcoded_strings_lint/issues
 
 environment:
-  sdk: ^3.6.0
+  sdk: ^3.10.0
 
-# Add regular dependencies here.
 dependencies:
-  analyzer: ^8.1.1
+  analyzer: ^8.2.0
   analyzer_plugin: ^0.13.7
-  custom_lint_builder: ^0.8.1
-  # path: ^1.8.0
+  analysis_server_plugin: ^0.3.0
 
 dev_dependencies:
   lints: ^6.0.0

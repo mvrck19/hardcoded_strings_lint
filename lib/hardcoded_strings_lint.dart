@@ -1,12 +1,7 @@
-// Plugin entry point
-import 'package:custom_lint_builder/custom_lint_builder.dart';
-import 'package:hardcoded_strings_lint/src/hardcoded_strings_lint_base.dart';
+// This package is an analyzer plugin. The entry point for the analysis server
+// is lib/main.dart, which exposes the top-level `plugin` variable.
+//
+// See: https://github.com/dart-lang/sdk/tree/main/pkg/analysis_server_plugin/doc/writing_a_plugin.md
 
-PluginBase createPlugin() => HardcodedStringLintPlugin();
-
-class HardcodedStringLintPlugin extends PluginBase {
-  @override
-  List<LintRule> getLintRules(CustomLintConfigs configs) => [
-        const HardcodedStringLintRule(),
-      ];
-}
+export 'src/hardcoded_strings_lint_base.dart';
+export 'src/fixes.dart';
